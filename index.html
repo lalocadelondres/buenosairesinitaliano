@@ -77,24 +77,12 @@ p { margin: 0 0 1rem; }
 .section-heading { max-width: 830px; margin-bottom: 58px; }
 .section-heading > p:last-child { max-width: 670px; margin-top: 22px; }
 .section-heading.compact { margin-bottom: 42px; }
-.feature-card { display: grid; grid-template-columns: 1.06fr .94fr; min-height: 590px; background: var(--white); box-shadow: 0 22px 70px rgba(56,40,84,.10); }
-.feature-photo { min-height: 480px; }
+.feature-card { display: grid; grid-template-columns: 1.06fr .94fr; min-height: 460px; background: var(--white); box-shadow: 0 22px 70px rgba(56,40,84,.10); }
+.feature-photo { min-height: 460px; }
 .feature-photo img { height: 100%; object-fit: cover; }
 .feature-content { display: flex; padding: clamp(34px, 5vw, 70px); flex-direction: column; justify-content: center; }
 .card-kicker { margin-bottom: 12px; color: var(--purple); font: 700 .8rem var(--body); letter-spacing: .12em; text-transform: uppercase; }
 .feature-content > p:not(.card-kicker) { margin-top: 22px; }
-.duration-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 4px; }
-.duration-choice div { padding: 18px; background: var(--lavender-soft); }
-.duration-choice strong, .duration-choice span { display: block; }
-.duration-choice strong { color: var(--purple-dark); font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; }
-.duration-choice span { margin-top: 4px; font-size: .82rem; }
-.prices { margin-top: 22px; border-top: 1px solid var(--line); }
-.prices summary { padding: 16px 0; color: var(--purple); cursor: pointer; font-weight: 700; }
-.prices-title { margin: 0; padding: 16px 0 12px; color: var(--purple); font-weight: 700; }
-.price-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 0 0 10px; }
-.price-columns b, .price-columns span { display: block; }
-.price-columns b { font-family: var(--display); font-size: 1.25rem; text-transform: uppercase; }
-.price-columns span { font-size: .85rem; }
 .split-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
 .tour-card { overflow: hidden; min-width: 0; background: var(--white); box-shadow: 0 18px 50px rgba(56,40,84,.08); }
 .tour-card-images { display: grid; overflow: hidden; height: 270px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -107,23 +95,18 @@ p { margin: 0 0 1rem; }
 .tour-card-body > p:not(.card-kicker) { margin-top: 20px; }
 .tour-inclusions { display: grid; gap: 5px; margin: 18px 0 0; padding-left: 19px; font-size: .84rem; line-height: 1.45; }
 .included { color: var(--purple); font-size: .9rem; font-weight: 600; }
-.price-strip { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 26px; border-top: 1px solid var(--line); }
-.price-strip span { padding-top: 16px; font-size: .78rem; }
-.price-strip b { color: var(--purple-dark); font-family: var(--display); font-size: 1.45rem; }
 .custom-tour { display: grid; grid-template-columns: 1fr auto; gap: 50px; margin-top: 24px; padding: 56px; align-items: center; background: var(--purple-dark); color: var(--white); }
 .custom-tour h3 { color: var(--white); font-size: clamp(2.6rem, 4vw, 4.3rem); text-transform: uppercase; }
 .custom-tour p:not(.eyebrow) { max-width: 720px; margin-top: 20px; }
 .lower-tour-cards { align-items: stretch; }
 .lower-tour-cards .tour-card { display: flex; flex-direction: column; }
 .lower-tour-cards .tour-card-body { display: flex; flex: 1; flex-direction: column; }
-.lower-tour-cards .price-strip { margin-top: auto; padding-top: 6px; }
 .compact-custom-tour { padding-block: 38px; }
 .compact-custom-tour h3 { font-size: clamp(2.4rem, 3.5vw, 3.8rem); }
 
 .walking { background: var(--white); }
 .walking .section-heading { max-width: none; }
 .walking .section-heading > p:last-child { max-width: none; white-space: nowrap; }
-.walking .section-heading > p.walking-price { color: var(--purple-dark); font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.65; }
 .walking-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .walking-card { display: flex; overflow: hidden; min-width: 0; height: 100%; flex-direction: column; background: var(--lavender-soft); }
 .walking-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
@@ -185,7 +168,6 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
   .hero-content { padding: 90px 0 170px; }
   h1 { font-size: clamp(3.7rem, 19vw, 5.6rem); }
   .hero-note { right: auto; left: 0; padding: 15px 20px; }
-  .duration-choice, .price-columns { grid-template-columns: 1fr; }
   .feature-content, .tour-card-body { padding: 30px 24px; }
   .feature-photo { min-height: 310px; }
   .tour-card-images { height: 220px; }
@@ -307,21 +289,7 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
           <div class="feature-content">
             <p class="card-kicker">City tour classico</p>
             <h3>L’essenziale di Buenos Aires</h3>
-            <p>Un tour privato di Plaza de Mayo, San Telmo, La Boca, Puerto Madero, Recoleta e Palermo, con guida in italiano, veicolo e autista.</p>
-            <div class="duration-choice">
-              <div>
-                <strong>4 ore</strong>
-                <span>Fino a 3 persone: €220</span>
-                <span>Fino a 5 persone: €270</span>
-                <span>Fino a 12 persone: €310</span>
-              </div>
-              <div>
-                <strong>8 ore</strong>
-                <span>Fino a 3 persone: €440</span>
-                <span>Fino a 5 persone: €540</span>
-                <span>Fino a 12 persone: €620</span>
-              </div>
-            </div>
+            <p>Un tour privato di Plaza de Mayo, San Telmo, La Boca, Puerto Madero, Recoleta e Palermo, con guida in italiano, veicolo e autista. <strong>Durata: 4 oppure 8 ore.</strong></p>
           </div>
         </article>
 
@@ -336,7 +304,6 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
               <h3>Architettura</h3>
               <p>Un itinerario attraverso la varietà di stili che racconta l’evoluzione di Buenos Aires: Plaza de Mayo, Avenida de Mayo, Congresso, Palacio Barolo, Edificio Kavanagh, Retiro, Teatro Colón, Palazzo di Giustizia e Teatro Nacional Cervantes.</p>
               <p class="included">Guida in italiano, veicolo e autista.</p>
-              <div class="price-strip"><span>Fino a 3 persone<br><b>€220</b></span><span>Fino a 5 persone<br><b>€270</b></span><span>Fino a 12 persone<br><b>€310</b></span></div>
             </div>
           </article>
 
@@ -349,8 +316,7 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
               <p class="card-kicker">Escursione privata · 5 ore</p>
               <h3>Tigre e Delta del Paraná</h3>
               <p>Escursione attraverso i quartieri residenziali della zona nord, sosta a San Isidro e visita a Tigre. Include un’ora di navigazione sul Delta del Paraná.</p>
-              <p class="included">Guida in italiano, veicolo e autista. Navigazione: supplemento di €20 a persona.</p>
-              <div class="price-strip"><span>Fino a 3 persone<br><b>€295</b></span><span>Fino a 5 persone<br><b>€355</b></span><span>Fino a 12 persone<br><b>€420</b></span></div>
+              <p class="included">Guida in italiano, veicolo e autista.</p>
             </div>
           </article>
         </div>
@@ -366,7 +332,6 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
               <h3>Tour Maradona</h3>
               <p>Un viaggio nella storia di Diego Maradona: visita allo stadio dell’Argentinos Juniors, ai murales dei dintorni, al Museo Maradona, a “La casa de Dios” —la prima casa che il club mise a disposizione della sua famiglia agli inizi della carriera— e al murale dell’artista Martín Ron.</p>
               <p class="included">Guida in italiano, veicolo e autista.</p>
-              <div class="price-strip"><span>Fino a 3 persone<br><b>€220</b></span><span>Fino a 5 persone<br><b>€270</b></span><span>Fino a 12 persone<br><b>€310</b></span></div>
             </div>
           </article>
 
@@ -386,8 +351,7 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
                 <li>Spettacolo di musica regionale.</li>
                 <li>Corse tradizionali di cavalli e prove di abilità per cavalieri.</li>
               </ul>
-              <p class="included">Guida in italiano, veicolo e autista. Servizi dell’estancia: supplemento di €120 a persona.</p>
-              <div class="price-strip"><span>Fino a 3 persone<br><b>€480</b></span><span>Fino a 5 persone<br><b>€600</b></span><span>Fino a 12 persone<br><b>€650</b></span></div>
+              <p class="included">Guida in italiano, veicolo e autista.</p>
             </div>
           </article>
         </div>
@@ -408,7 +372,7 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
         <div class="section-heading compact">
           <p class="eyebrow">A piedi, senza fretta</p>
           <h2>Walking tour nei quartieri</h2>
-          <p class="walking-price">Tour di 2 ore con guida in italiano. €35 a persona, con un minimo di 2&nbsp;partecipanti.</p>
+          <p>Tour di 2 ore con guida in italiano.</p>
         </div>
         <div class="walking-grid">
           <article class="walking-card">
