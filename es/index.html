@@ -156,9 +156,17 @@ p { margin: 0 0 1rem; }
 .passenger-gallery { padding: 64px 0; background: var(--paper); }
 .gallery-heading { margin-bottom: 34px; }
 .gallery-heading h2 { font-size: clamp(2.6rem, 4vw, 4.4rem); }
-.people-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: center; }
-.people-grid img { height: 150px; object-fit: cover; filter: saturate(.88); }
-.people-grid img:nth-child(3), .people-grid img:nth-child(5) { height: 180px; }
+.people-grid { display: grid; gap: 10px; }
+.people-row { display: grid; gap: 10px; align-items: center; }
+.people-row--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.people-row--more { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr) minmax(0, 10fr) minmax(0, 3.5fr) minmax(0, 10fr); }
+.people-grid img { min-width: 0; height: auto; object-fit: cover; filter: saturate(.88); }
+.people-row--featured img { aspect-ratio: 6 / 5; }
+.people-row--featured img:first-child { object-position: center 50%; }
+.people-row--more img:nth-child(1) { aspect-ratio: 4 / 3; }
+.people-row--more img:nth-child(2) { aspect-ratio: 2 / 3; }
+.people-row--more img:nth-child(3), .people-row--more img:nth-child(5) { aspect-ratio: 5 / 3; }
+.people-row--more img:nth-child(4) { aspect-ratio: 7 / 12; }
 footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font-size: .78rem; }
 .footer-inner { display: flex; justify-content: space-between; }
 
@@ -170,7 +178,6 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
   .feature-photo { min-height: 390px; }
   .split-cards { grid-template-columns: 1fr; }
   .walking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .people-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 680px) {
@@ -195,8 +202,11 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
   .walking-grid { grid-template-columns: 1fr; }
   .walking-card img { aspect-ratio: 16 / 10; }
   .walking-card div { min-height: 0; }
-  .people-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .people-grid img, .people-grid img:nth-child(3), .people-grid img:nth-child(5) { height: 130px; }
+  .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .people-row { display: contents; }
+  .people-row--featured img:nth-child(-n+2) { grid-column: 1 / -1; }
+  .people-row--featured img:nth-child(3), .people-row--more img:nth-child(n) { aspect-ratio: 1 / 1; }
+  .people-row--more img:nth-child(2), .people-row--more img:nth-child(4) { object-position: center 40%; }
   .footer-inner { flex-direction: column; gap: 4px; }
 }
 
@@ -474,12 +484,18 @@ footer { padding: 26px 0; background: #21182f; color: rgba(255,255,255,.7); font
           <h2 id="viajeros-title">Recuerdos con nuestros pasajeros</h2>
         </div>
         <div class="people-grid">
-          <img src="assets/pasajeros-1.jpg" alt="Viajeros durante un tour en La Boca">
-          <img src="assets/pasajeros-2.jpg" alt="Viajeros durante un recorrido por San Telmo">
-          <img src="assets/pasajeros-3.jpg" alt="Grupo de viajeros en Buenos Aires">
-          <img src="assets/pasajeros-4.jpg" alt="Viajeros durante un tour por Caminito">
-          <img src="assets/pasajeros-5.jpg" alt="Viajeros en La Boca">
-          <img src="assets/pasajeros-6.jpg" alt="Familia durante un recorrido por Buenos Aires">
+          <div class="people-row people-row--featured">
+            <img src="assets/pasajeros-ateneo.webp" alt="Nuestros pasajeros frente a la librería El Ateneo" width="1536" height="2048" loading="lazy" decoding="async">
+            <img src="assets/pasajeros-lago.webp" alt="Nuestros pasajeros durante una visita a Buenos Aires, junto al lago" width="1600" height="1200" loading="lazy" decoding="async">
+            <img src="assets/pasajeros-1.jpg" alt="Viajeros durante un tour en La Boca">
+          </div>
+          <div class="people-row people-row--more">
+            <img src="assets/pasajeros-2.jpg" alt="Viajeros durante un recorrido por San Telmo">
+            <img src="assets/pasajeros-3.jpg" alt="Grupo de viajeros en Buenos Aires">
+            <img src="assets/pasajeros-4.jpg" alt="Viajeros durante un tour por Caminito">
+            <img src="assets/pasajeros-5.jpg" alt="Viajeros en La Boca">
+            <img src="assets/pasajeros-6.jpg" alt="Familia durante un recorrido por Buenos Aires">
+          </div>
         </div>
       </div>
     </section>
